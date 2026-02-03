@@ -1,3 +1,4 @@
+import json
 
 class Host:
     def __init__(self, ip, user, ssh_key):
@@ -15,6 +16,7 @@ class HostObjects:
         return Host(
             ip=data.get("ip"),
             user=data.get("user"),
+            ssh_key=data.get(ssh_key"),
         )
 
 
@@ -24,10 +26,10 @@ class ansInventory:
         self.inventory_file = inventory_file
 
     def generateInventory(self):
-        with open(self.json_file, ) as f:
+        with open(self.json_file, r) as f:
             hosts_json = json.load(f)
 
-        hosts = [HostObject.createClass(h) for h in hosts_json]
+        hosts = [HostObjects.createClass(h) for h in hosts_json]
 
         with open(self.inventory_file, "w") as f:
             for host in hosts:
@@ -37,5 +39,5 @@ class ansInventory:
 
 
 if __name__ == "__main__":
-    inventory = ansInventory("input.jason")
+    inventory = ansInventory("input.json")
     inventory.generateInventory()
